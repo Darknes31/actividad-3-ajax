@@ -1,0 +1,137 @@
+<!DO<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Pacientes</title>
+    <style>
+        body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; }
+        header { background-color: #333; height: 3em; color: #FFF; margin-bottom: 1em; text-align: center; }
+        h1 { font-size: 2em; display: inline-block; vertical-align: middle; margin-top: 10px; }
+        .container { width: 60%; margin: 0 auto; }
+        section { margin: 2em 0; }
+        table { width: 100%; margin-bottom: 2em; border-collapse: collapse; }
+        td, th { padding: .7em; margin: 0; border: 1px solid #ccc; text-align: center; }
+        th { font-weight: bold; background-color: #EEE; }
+        .bto-principal { 
+            background-color: #0c8cd3; 
+            color: #fff; 
+            padding: 10px 20px; 
+            border: 0; 
+            cursor: pointer; 
+            border-radius: 5px; 
+            font-weight: bold; 
+            font-size: 1.2em; 
+            display: block; 
+            margin: 0 auto; 
+        }
+        .bto-principal:hover { background-color: #0870aa; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="titulo">Cálculo de IMC y Gordura</h1>
+        </div>
+    </header>
+    <main>
+        <section class="container">
+            <h2>Mis pacientes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Peso (kg)</th>
+                        <th>Altura (m)</th>
+                        <th>Gordura Corporal (%)</th>
+                        <th>IMC</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-pacientes">
+                </tbody>
+            </table>
+            
+            <button id="buscar-paciente" class="boton bto-principal">Calcular y Mostrar</button>
+        </section>
+    </main>
+
+    <script>
+        var pacientesLista = [
+            {
+                "nombre": "Juan Pérez",
+                "peso": 78,
+                "altura": 1.75
+            },
+            {
+                "nombre": "Maria López",
+                "peso": 65,
+                "altura": 1.60
+            },
+            {
+                "nombre": "Juan",
+                "peso": 70,
+                "altura": 1.65
+            },
+            {
+                "nombre": "Ana Torres",
+                "peso": 55,
+                "altura": 1.65
+            },
+            {
+                "nombre": "Carlos Prueba",
+                "peso": 60,
+                "altura": 1.80
+            }
+        ];
+
+        function calcularIMC(peso, altura) {
+            var imc = peso / (altura * altura);
+            return imc.toFixed(2);
+        }
+
+        function calcularGordura(imc) {
+            var gordura = (imc * 1.2) - 10; 
+            return gordura.toFixed(1);
+        }
+
+        function construirTd(dato, clase) {
+            var td = document.createElement("td");
+            td.classList.add(clase);
+            td.textContent = dato;
+            return td;
+        }
+
+        function construirTr(paciente) {
+            var pacienteTr = document.createElement("tr");
+            pacienteTr.classList.add("paciente");
+
+            var imcCalculado = calcularIMC(paciente.peso, paciente.altura);
+            var gorduraCalculada = calcularGordura(imcCalculado);
+
+            pacienteTr.appendChild(construirTd(paciente.nombre, "info-nombre"));
+            pacienteTr.appendChild(construirTd(paciente.peso, "info-peso"));
+            pacienteTr.appendChild(construirTd(paciente.altura, "info-altura"));
+            pacienteTr.appendChild(construirTd(gorduraCalculada, "info-gordura"));
+            pacienteTr.appendChild(construirTd(imcCalculado, "info-imc"));
+
+            return pacienteTr;
+        }
+
+        function adicionarPacienteEnLaTabla(paciente) {
+            var pacienteTr = construirTr(paciente);
+            var tabla = document.querySelector("#tabla-pacientes");
+            tabla.appendChild(pacienteTr);
+        }
+
+        var botonBuscar = document.querySelector("#buscar-paciente");
+        
+        botonBuscar.addEventListener("click", function() {
+            var tabla = document.querySelector("#tabla-pacientes");
+            tabla.innerHTML = ""; 
+
+            pacientesLista.forEach(function(paciente) {
+                adicionarPacienteEnLaTabla(paciente);
+            });
+        });
+    </script>
+</body>
+</html>

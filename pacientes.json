@@ -1,0 +1,23 @@
+[
+  {
+    "nombre": "Tu Nombre",
+    "peso": 78,
+    "altura": 1.75,
+    "gordura": 15,
+    "imc": 25.4
+  },
+  {
+    "nombre": "Maria",
+    "peso": 65,
+    "altura": 1.60,
+    "gordura": 22,
+    "imc": 25.3
+  },
+  {
+    "nombre": "Pedro",
+    "peso": 90,
+    "altura": 1.85,
+    "gordura": 25,
+    "imc": 26.2
+  }
+]
